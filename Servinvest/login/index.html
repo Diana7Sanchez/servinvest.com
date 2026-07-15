@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SERVINVEST | Acceso Seguro</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root{
+            --primary:#0099ff;
+            --primary-dark:#030040;
+            --text:#0a1931;
+            --muted:#64748b;
+            --border:#e2e8f0;
+            --bg:#f8fafc;
+        }
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Inter',sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:0 8%;
+
+            background:
+                radial-gradient(
+                    circle at 15% 20%,
+                    rgba(255,255,255,.08),
+                    transparent 25%
+                ),
+
+                radial-gradient(
+                    circle at 85% 30%,
+                    rgba(0,255,255,.08),
+                    transparent 30%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #021344 0%,
+                    #06318c 50%,
+                    #0099ff 100%
+                );
+
+            overflow:hidden;
+        }
+
+        .left-content{
+            color:white;
+            max-width:650px;
+        }
+
+        .brand{
+            margin-bottom:50px;
+        }
+
+        .brand img{
+            width:100px;
+        }
+
+        .hero-content h1{
+            font-size:72px;
+            line-height:.95;
+            font-weight:800;
+            letter-spacing:-3px;
+            margin-bottom:30px;
+        }
+
+        .hero-content p{
+            font-size:18px;
+            line-height:1.8;
+            color:rgba(255,255,255,.85);
+            margin-bottom:50px;
+            max-width:520px;
+        }
+
+        .features{
+            display:flex;
+            flex-direction:column;
+            gap:18px;
+        }
+
+        .feature{
+            display:flex;
+            gap:12px;
+            align-items:center;
+            font-size:16px;
+        }
+
+        .feature-icon{
+            width:28px;
+            height:28px;
+            border-radius:50%;
+            background:rgba(255,255,255,.15);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        /* TARJETA */
+
+        .login-card{
+            width:460px;
+            background:white;
+            border-radius:24px;
+            padding:45px;
+            box-shadow:
+                0 25px 60px rgba(0,0,0,.18);
+        }
+
+        .access-badge{
+            display:inline-block;
+            padding:8px 14px;
+            border-radius:30px;
+            background:#eef7ff;
+            color:#0064df;
+            font-size:12px;
+            font-weight:700;
+            margin-bottom:25px;
+        }
+
+        .login-card h2{
+            font-size:34px;
+            color:var(--text);
+            margin-bottom:6px;
+        }
+
+        .subtitle{
+            color:var(--muted);
+            margin-bottom:30px;
+        }
+
+        .form-group{
+            margin-bottom:18px;
+        }
+
+        .form-group label{
+            display:block;
+            margin-bottom:8px;
+            font-size:12px;
+            text-transform:uppercase;
+            font-weight:700;
+        }
+
+        .form-group input{
+            width:100%;
+            padding:15px;
+            border:1px solid var(--border);
+            border-radius:12px;
+            background:var(--bg);
+            font-size:14px;
+        }
+
+        .form-group input:focus{
+            outline:none;
+            border-color:var(--primary);
+        }
+
+        .options{
+            display:flex;
+            justify-content:space-between;
+            margin-bottom:25px;
+            font-size:13px;
+        }
+
+        .options a{
+            color:var(--primary);
+            text-decoration:none;
+            font-weight:600;
+        }
+
+        .btn-login{
+            width:100%;
+            border:none;
+            padding:16px;
+            border-radius:12px;
+            background:
+                linear-gradient(
+                    90deg,
+                    #0099ff,
+                    #0064df
+                );
+
+            color:white;
+            font-size:15px;
+            font-weight:700;
+            cursor:pointer;
+            transition:.25s;
+        }
+
+        .btn-login:hover{
+            transform:translateY(-2px);
+        }
+
+        .divider{
+            margin:25px 0;
+            text-align:center;
+            color:#94a3b8;
+            position:relative;
+        }
+
+        .divider:before,
+        .divider:after{
+            content:"";
+            position:absolute;
+            top:50%;
+            width:42%;
+            height:1px;
+            background:var(--border);
+        }
+
+        .divider:before{
+            left:0;
+        }
+
+        .divider:after{
+            right:0;
+        }
+
+        .btn-secondary{
+            width:100%;
+            padding:14px;
+            border-radius:12px;
+            border:1px solid var(--border);
+            background:white;
+            cursor:pointer;
+            font-weight:700;
+            margin-bottom:10px;
+        }
+
+        .security-note{
+            margin-top:25px;
+            background:#f8fafc;
+            border:1px solid var(--border);
+            padding:16px;
+            border-radius:12px;
+            text-align:center;
+            font-size:12px;
+            color:var(--muted);
+            line-height:1.7;
+        }
+
+        @media(max-width:1100px){
+
+            body{
+                flex-direction:column;
+                padding:40px 20px;
+                gap:40px;
+            }
+
+            .hero-content h1{
+                font-size:48px;
+            }
+
+            .login-card{
+                width:100%;
+                max-width:500px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="left-content">
+
+        <div class="brand">
+            <img src="logo_blanco.png" alt="SERVINVEST">
+        </div>
+
+        <div class="hero-content">
+
+            <h1>
+                Tu patrimonio.<br>
+                Tu información.<br>
+                Tu control.
+            </h1>
+
+            <p>
+                Accede a tu plataforma para monitorear tus posiciones,
+                consultar movimientos y visualizar el crecimiento de tu
+                patrimonio en tiempo real.
+            </p>
+
+            <div class="features">
+
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    Seguridad institucional
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    Transparencia operativa
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    Monitoreo en tiempo real
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    SERVINVEST Insight™
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="login-card">
+
+        <div class="access-badge">
+            🔒 Acceso Protegido
+        </div>
+
+        <h2>Inicia sesión</h2>
+
+        <p class="subtitle">
+            Ingresa tus credenciales para acceder a la plataforma.
+        </p>
+
+        <div class="form-group">
+            <label>Correo electrónico</label>
+
+            <input
+                type="email"
+                placeholder="cliente@servinvest.com">
+        </div>
+
+        <div class="form-group">
+
+            <label>Contraseña</label>
+
+            <input
+                type="password"
+                placeholder="••••••••••">
+        </div>
+
+        <div class="options">
+
+            <label>
+                <input type="checkbox" checked>
+                Mantener sesión iniciada
+            </label>
+
+            <a href="#">
+                Recuperar acceso
+            </a>
+
+        </div>
+
+        <button
+            class="btn-login"
+            onclick="
+                window.location.href=
+                '../dash_principal/index.html'
+            ">
+
+            Ingresar a mi cuenta
+
+        </button>
+
+        <div class="divider">
+            o
+        </div>
+
+        <button
+            class="btn-secondary"
+            onclick="
+                window.location.href=
+                '../registro/index.html'
+            ">
+
+            Solicitar Información
+
+        </button>
+
+        <button
+            class="btn-secondary"
+            onclick="
+                window.location.href=
+                '../inicio/index.html'
+            ">
+
+            Volver al Inicio
+
+        </button>
+
+        <div class="security-note">
+
+            <strong>
+                🔒 Conexión protegida
+            </strong>
+
+            <br><br>
+
+            Esta plataforma utiliza autenticación multifactor,
+            monitoreo continuo y protocolos avanzados para la
+            protección de la información patrimonial.
+
+        </div>
+
+    </div>
+
+</body>
+</html>
